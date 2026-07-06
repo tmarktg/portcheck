@@ -1,0 +1,35 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${DB_NAME:-portcheck}
+      POSTGRES_USER: ${DB_USER:-portcheck}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-portcheck}
+    ports:
+      - "5432:5432"
+    volumes:
+      - portcheck-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-portcheck}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-portcheck}
+      DB_USER: ${DB_USER:-portcheck}
+      DB_PASSWORD: ${DB_PASSWORD:-portcheck}
+    ports:
+      - "${BACKEND_PORT:-8081}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  portcheck-postgres-data:
