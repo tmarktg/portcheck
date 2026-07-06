@@ -25,6 +25,7 @@ services:
       DB_NAME: ${DB_NAME:-portcheck}
       DB_USER: ${DB_USER:-portcheck}
       DB_PASSWORD: ${DB_PASSWORD:-portcheck}
+      JWT_SECRET: ${JWT_SECRET:-dev-only-secret-do-not-use-in-production-1234567890}
     ports:
       - "${BACKEND_PORT:-8081}:8080"
     depends_on:

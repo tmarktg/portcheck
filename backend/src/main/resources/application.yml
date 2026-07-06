@@ -28,5 +28,10 @@ management:
     health:
       show-details: when-authorized
 
+security:
+  jwt:
+    secret: ${JWT_SECRET:dev-only-secret-do-not-use-in-production-1234567890}
+    expiration-minutes: ${JWT_EXPIRATION_MINUTES:60}
+
 server:
   port: 8080
