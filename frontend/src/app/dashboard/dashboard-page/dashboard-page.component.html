@@ -1,0 +1,18 @@
+<h1>Dashboard</h1>
+
+<div class="status-cards">
+  @for (entry of statusEntries; track entry.status) {
+    <mat-card class="status-card">
+      <mat-card-content>
+        <div class="count">{{ entry.count }}</div>
+        <div class="label">{{ entry.status }}</div>
+      </mat-card-content>
+    </mat-card>
+  }
+</div>
+
+<h2>Manifests Filed Per Day</h2>
+<app-status-chart [labels]="throughputLabels()" [data]="throughputData()" />
+
+<h2>Needs Review</h2>
+<app-manifest-table [rows]="queueRows()" [showStatusColumn]="false" [showSeverityColumn]="true" />

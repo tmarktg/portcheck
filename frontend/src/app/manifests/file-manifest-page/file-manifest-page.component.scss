@@ -1,0 +1,32 @@
+.step-form {
+  display: flex;
+  flex-direction: column;
+  max-width: 480px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.line-items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.line-item-row {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+
+.step-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.error {
+  color: #b71c1c;
+}

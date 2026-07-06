@@ -6,7 +6,7 @@ services:
       POSTGRES_USER: ${DB_USER:-portcheck}
       POSTGRES_PASSWORD: ${DB_PASSWORD:-portcheck}
     ports:
-      - "5432:5432"
+      - "${DB_HOST_PORT:-5432}:5432"
     volumes:
       - portcheck-postgres-data:/var/lib/postgresql/data
     healthcheck:
@@ -31,6 +31,15 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "${FRONTEND_PORT:-4200}:80"
+    depends_on:
+      - backend
 
 volumes:
   portcheck-postgres-data:

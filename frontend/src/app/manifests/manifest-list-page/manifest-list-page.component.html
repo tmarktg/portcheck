@@ -1,0 +1,28 @@
+<h1>Manifests</h1>
+
+<form [formGroup]="filterForm" (ngSubmit)="applyFilters()" class="filters">
+  <mat-form-field appearance="outline">
+    <mat-label>Status</mat-label>
+    <mat-select formControlName="status">
+      <mat-option value="">All</mat-option>
+      @for (status of statuses; track status) {
+        <mat-option [value]="status">{{ status }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Port Code</mat-label>
+    <input matInput formControlName="portCode" />
+  </mat-form-field>
+
+  <button mat-flat-button color="primary" type="submit">Search</button>
+</form>
+
+<app-manifest-table
+  [rows]="rows()"
+  [showPaginator]="true"
+  [totalElements]="totalElements()"
+  (pageChange)="onPageChange($event)"
+  (sortChange)="onSortChange($event)"
+/>

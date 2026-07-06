@@ -1,0 +1,20 @@
+<mat-toolbar color="primary">
+  <span class="title">PortCheck</span>
+  @if (authService.isLoggedIn()) {
+    <nav class="nav-links">
+      <a mat-button routerLink="/dashboard">Dashboard</a>
+      <a mat-button routerLink="/manifests">Manifests</a>
+      <a mat-button routerLink="/manifests/new">File Manifest</a>
+    </nav>
+    <span class="spacer"></span>
+    <span class="username">{{ authService.username() }} ({{ authService.role() }})</span>
+    <button mat-button (click)="logout()">
+      <mat-icon>logout</mat-icon>
+      Logout
+    </button>
+  }
+</mat-toolbar>
+
+<main class="content">
+  <router-outlet />
+</main>

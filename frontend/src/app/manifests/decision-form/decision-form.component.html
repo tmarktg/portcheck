@@ -1,0 +1,17 @@
+<form [formGroup]="form" (ngSubmit)="submit()" class="decision-form">
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Decision</mat-label>
+    <mat-select formControlName="decision">
+      @for (decision of decisions; track decision) {
+        <mat-option [value]="decision">{{ decision }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Justification</mat-label>
+    <textarea matInput formControlName="justification" rows="3" maxlength="1000"></textarea>
+  </mat-form-field>
+
+  <button mat-flat-button color="primary" type="submit" [disabled]="submitting()">Submit Decision</button>
+</form>

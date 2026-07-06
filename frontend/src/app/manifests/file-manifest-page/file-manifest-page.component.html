@@ -1,0 +1,85 @@
+<h1>File Manifest</h1>
+
+<mat-stepper orientation="horizontal" linear>
+  <mat-step [stepControl]="manifestInfo" label="Manifest Info">
+    <form [formGroup]="manifestInfo" class="step-form">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Importer EIN</mat-label>
+        <input matInput formControlName="importerEin" placeholder="98-7654321" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Port Code</mat-label>
+        <input matInput formControlName="portCode" placeholder="2704" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Arrival Date</mat-label>
+        <input matInput [matDatepicker]="picker" formControlName="arrivalDate" />
+        <mat-datepicker-toggle matIconSuffix [for]="picker" />
+        <mat-datepicker #picker />
+      </mat-form-field>
+
+      <div class="step-actions">
+        <button mat-flat-button color="primary" matStepperNext type="button">Next</button>
+      </div>
+    </form>
+  </mat-step>
+
+  <mat-step [stepControl]="lineItems" label="Line Items">
+    <div [formGroup]="manifestForm">
+      <div [formArrayName]="'lineItems'" class="line-items">
+        @for (item of lineItems.controls; track $index) {
+          <div [formGroup]="$any(item)" class="line-item-row">
+            <mat-form-field appearance="outline">
+              <mat-label>HTS Code</mat-label>
+              <input matInput formControlName="htsCode" placeholder="8517.12.00" />
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Description</mat-label>
+              <input matInput formControlName="description" />
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Quantity</mat-label>
+              <input matInput type="number" formControlName="quantity" />
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Declared Value</mat-label>
+              <input matInput type="number" formControlName="declaredValue" />
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Country of Origin</mat-label>
+              <input matInput formControlName="countryOfOrigin" placeholder="CN" />
+            </mat-form-field>
+            <button mat-icon-button type="button" (click)="removeLineItem($index)" aria-label="Remove line item">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </div>
+        }
+      </div>
+    </div>
+
+    <button mat-stroked-button type="button" (click)="addLineItem()">
+      <mat-icon>add</mat-icon>
+      Add Line Item
+    </button>
+
+    <div class="step-actions">
+      <button mat-button matStepperPrevious type="button">Back</button>
+      <button mat-flat-button color="primary" matStepperNext type="button">Next</button>
+    </div>
+  </mat-step>
+
+  <mat-step label="Review &amp; Submit">
+    @if (errorMessage()) {
+      <p class="error">{{ errorMessage() }}</p>
+    }
+    <p>Review your entries in the previous steps, then submit.</p>
+    <div class="step-actions">
+      <button mat-button matStepperPrevious type="button">Back</button>
+      <button mat-flat-button color="primary" type="button" [disabled]="submitting()" (click)="submit()">
+        Submit
+      </button>
+    </div>
+  </mat-step>
+</mat-stepper>

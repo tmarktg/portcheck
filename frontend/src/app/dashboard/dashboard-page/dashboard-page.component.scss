@@ -1,0 +1,20 @@
+.status-cards {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.status-card {
+  min-width: 120px;
+  text-align: center;
+}
+
+.count {
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.label {
+  color: rgba(0, 0, 0, 0.6);
+}
