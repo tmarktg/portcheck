@@ -1,6 +1,8 @@
 package dev.marktruong.portcheck.domain;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.CreationTimestamp;
+
 import java.time.Instant;
 
 /**
@@ -30,6 +32,7 @@ public class ReviewAction {
     @Column(nullable = false, length = 1000)
     private String justification;
 
+    @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 

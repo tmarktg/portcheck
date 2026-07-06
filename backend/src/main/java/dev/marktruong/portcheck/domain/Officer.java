@@ -1,6 +1,8 @@
 package dev.marktruong.portcheck.domain;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.CreationTimestamp;
+
 import java.time.Instant;
 
 @Entity
@@ -21,6 +23,7 @@ public class Officer {
     @Column(nullable = false, length = 20)
     private OfficerRole role;
 
+    @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
