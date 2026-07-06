@@ -1,0 +1,18 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+                  xmlns:man="http://portcheck.marktruong.dev/manifest-filing">
+    <soapenv:Header/>
+    <soapenv:Body>
+        <man:SubmitManifestRequest>
+            <man:importerEin>98-7654321</man:importerEin>
+            <man:portCode>2704</man:portCode>
+            <man:arrivalDate>2026-07-06</man:arrivalDate>
+            <man:lineItems>
+                <man:htsCode>8517.12.00</man:htsCode>
+                <man:description>Cellular phones</man:description>
+                <man:quantity>200</man:quantity>
+                <man:declaredValue>116000.00</man:declaredValue>
+                <man:countryOfOrigin>CN</man:countryOfOrigin>
+            </man:lineItems>
+        </man:SubmitManifestRequest>
+    </soapenv:Body>
+</soapenv:Envelope>
