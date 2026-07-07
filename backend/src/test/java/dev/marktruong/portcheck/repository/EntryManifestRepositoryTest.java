@@ -30,6 +30,12 @@ class EntryManifestRepositoryTest extends AbstractIntegrationTest {
 
     @BeforeEach
     void seedImporter() {
+        // The shared Testcontainers Postgres (AbstractIntegrationTest) runs the real
+        // Flyway migrations once per JVM, including V2's seed manifests — they persist
+        // for the container's lifetime, so this class can't assume an empty table.
+        // @DataJpaTest rolls back this transaction after each test method, so deleting
+        // here doesn't affect other test classes sharing the container.
+        entryManifestRepository.deleteAll();
         importer = importerRepository.save(new Importer("Acme Import Co.", "12-3456789-TEST", "US", BondStatus.ACTIVE));
         entryManifestRepository.save(manifest("E-TEST-000001", "2704", ManifestStatus.FLAGGED));
         entryManifestRepository.save(manifest("E-TEST-000002", "2704", ManifestStatus.CLEARED));
