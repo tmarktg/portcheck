@@ -4,6 +4,37 @@ A full-stack enterprise application simulating a simplified port-of-entry cargo 
 
 > **Status:** Phases 1–7 complete — Spring Boot backend (REST + SOAP), risk screening engine, JWT-secured officer review workflow, Angular officer console, raw-SQL reporting, Kubernetes manifests (verified on minikube), and a Terraform-provisioned AWS deploy (ECS Fargate + RDS + ALB). See `Project.md` for the full build plan.
 
+## Architecture
+
+```mermaid
+graph LR
+    officer["Screening Officer / Supervisor<br/>(browser)"]
+    broker["Customs Broker<br/>(legacy SOAP client)"]
+
+    subgraph portcheck["PortCheck"]
+        spa["Angular SPA<br/>(Angular 18, standalone components)<br/>Dashboard, queue, filing, review"]
+        nginx["nginx<br/>Serves SPA static build<br/>Reverse-proxies /api, /ws"]
+        backend["Spring Boot API<br/>(Java 17)<br/>REST + SOAP, screening engine,<br/>JWT auth, raw-SQL reporting"]
+    end
+
+    db[("PostgreSQL 16<br/>Flyway-migrated schema")]
+
+    officer -- "HTTPS" --> nginx
+    nginx -- "serves" --> spa
+    spa -- "REST calls (same-origin)" --> nginx
+    nginx -- "proxies /api, /ws" --> backend
+    broker -- "SOAP/XML SubmitManifestRequest" --> backend
+    backend -- "JDBC" --> db
+```
+
+Same shape in every deployment target — only the router playing "nginx"
+changes (docker-compose's own nginx, the k8s Ingress, or the AWS ALB). Full
+writeup and key decisions: [`docs/architecture.md`](docs/architecture.md).
+
+## Screening officer's review queue
+
+![Needs Review queue: a flagged manifest with two unresolved high-severity risk flags](docs/images/review-queue.png)
+
 ## Quickstart
 
 ```bash
