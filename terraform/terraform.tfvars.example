@@ -1,0 +1,9 @@
+# Copy to terraform.tfvars to override any default. All values below are
+# the defaults already baked into variables.tf — this file is optional.
+
+# aws_region              = "us-east-1"
+# app_name                = "portcheck"
+# db_instance_class       = "db.t4g.micro"
+# db_allocated_storage    = 20
+# container_cpu           = 256
+# container_memory        = 512
