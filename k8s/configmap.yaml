@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: portcheck-config
+  namespace: portcheck
+data:
+  DB_HOST: "postgres"
+  DB_PORT: "5432"
+  DB_NAME: "portcheck"
+  JWT_EXPIRATION_MINUTES: "60"

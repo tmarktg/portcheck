@@ -23,7 +23,7 @@ export class StatusChartComponent implements AfterViewInit, OnDestroy {
 
   readonly labels = input<string[]>([]);
   readonly data = input<number[]>([]);
-  readonly label = input('Manifests filed');
+  readonly label = input('Manifests processed');
 
   private chart: Chart | null = null;
   private viewReady = false;

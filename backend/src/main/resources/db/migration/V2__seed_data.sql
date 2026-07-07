@@ -22,5 +22,9 @@ INSERT INTO risk_flags (manifest_id, rule_id, severity, reason, resolved, resolv
     (2, 'VALUE_DEVIATION', 'HIGH', 'Declared unit value for cellular phones deviates >60% from category baseline', FALSE, NULL),
     (2, 'ORIGIN_WATCHLIST', 'MEDIUM', 'Country of origin CN present on active watch-config list', FALSE, NULL);
 
+-- created_at is relative to now() (not a fixed past date) so it's always
+-- after entry_manifests.created_at's own now()-based default, regardless of
+-- when this migration actually runs — otherwise the F5 report's
+-- time-to-decision calculation goes negative for this seeded row.
 INSERT INTO review_actions (manifest_id, officer_id, decision, justification, created_at) VALUES
-    (1, 1, 'CLEAR', 'Declared values consistent with prior filings from this importer', '2026-06-21T09:15:00Z');
+    (1, 1, 'CLEAR', 'Declared values consistent with prior filings from this importer', now() + interval '18 hours');

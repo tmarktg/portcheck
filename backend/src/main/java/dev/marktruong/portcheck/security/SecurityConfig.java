@@ -22,8 +22,8 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 
 /**
  * Stateless JWT security: only the officer review endpoints (queue,
- * decisions) require authentication. Manifest filing/listing (F1) stays
- * open — importers/brokers file entries and aren't officers.
+ * decisions, reports) require authentication. Manifest filing/listing (F1)
+ * stays open — importers/brokers file entries and aren't officers.
  */
 @Configuration
 @EnableWebSecurity
@@ -85,6 +85,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.POST, "/api/v1/manifests/*/decisions").authenticated()
                         .requestMatchers("/api/v1/queue/**").authenticated()
+                        .requestMatchers("/api/v1/reports/**").authenticated()
                         .requestMatchers("/api/v1/auth/**").permitAll()
                         .requestMatchers("/api/v1/manifests/**").permitAll()
                         .requestMatchers("/actuator/**").permitAll()
